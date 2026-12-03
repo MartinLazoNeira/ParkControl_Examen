@@ -65,10 +65,8 @@
                     <ColumnConstraints minWidth="118"/>
                     <ColumnConstraints hgrow="ALWAYS"/>
                 </columnConstraints>
-                <Label text="Traccion" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtTraccion" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
-                <Label text="Capacidad(KG)" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
-                <TextField fx:id="txtCapacidad" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Capacidad(KG)" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <TextField fx:id="txtCapacidad" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
             </GridPane>
             <CheckBox fx:id="chk4x4" text="4x4"/>
 
@@ -79,17 +77,15 @@
                 <Button fx:id="btnCancelar" text="Cancelar edición" onAction="#onCancelar"/>
             </HBox>
         </VBox>
-
-        <!-- Tabla -->
         <VBox spacing="8" HBox.hgrow="ALWAYS">
             <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
                 <columns>
                     <TableColumn fx:id="colId" text="ID" prefWidth="40"/>
                     <TableColumn fx:id="colTipo" text="Tipo" prefWidth="77"/>
-                    <TableColumn fx:id="colNombre" text="Nombre" prefWidth="120"/>
-                    <TableColumn fx:id="colAnioEdicion" text="Año" prefWidth="77"/>
-                    <TableColumn fx:id="colPuntosSalud" text="PS" prefWidth="80"/>
-                    <TableColumn fx:id="colValor" text="Valor de mercado" prefWidth="180"/>
+                    <TableColumn fx:id="colPatente" text="Patente" prefWidth="120"/>
+                    <TableColumn fx:id="colCliente" text="Cliente-RUT" prefWidth="77"/>
+                    <TableColumn fx:id="colEstado" text="Estado" prefWidth="80"/>
+                    <TableColumn fx:id="colValor" text="Valor" prefWidth="180"/>
                 </columns>
             </TableView>
             <HBox spacing="8">
@@ -98,7 +94,5 @@
             </HBox>
         </VBox>
     </HBox>
-
-    <!-- Área de mensajes -->
     <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true"/>
 </VBox>
