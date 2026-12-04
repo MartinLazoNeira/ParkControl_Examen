@@ -15,7 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      fx:controller="com.example.parkingcontrolyouknowperro.HelloApplication"
+      fx:controller="com.example.parkingcontrolyouknowperro.controller.ParkControlController"
       spacing="12" prefWidth="1003" prefHeight="532" style="-fx-font-size: 13px;">
     <padding>
         <Insets top="16" right="16" bottom="16" left="16"/>
@@ -72,9 +72,8 @@
 
             <Separator/>
             <HBox spacing="8">
-                <Button fx:id="btnRegistrar" text="Registrar" defaultButton="true"
-                        prefWidth="130" onAction="#onRegistrar"/>
-                <Button fx:id="btnCancelar" text="Cancelar edición" onAction="#onCancelar"/>
+                <Button fx:id="btnRegistrar" text="Registrar" defaultButton="true" onAction="#registrarVehiculo" prefWidth="130" />
+                <Button fx:id="btnCancelar" text="Cancelar edición" onAction="#limpiarCampos" />
             </HBox>
         </VBox>
         <VBox spacing="8" HBox.hgrow="ALWAYS">
@@ -89,8 +88,8 @@
                 </columns>
             </TableView>
             <HBox spacing="8">
-                <Button text="Editar" onAction="#onEditar"/>
-                <Button text="Eliminar" onAction="#onEliminar"/>
+                <Button fx:id="btnEditar" text="Editar" onAction="#editarVehiculo" />
+                <Button fx:id="btnEliminar" text="Eliminar" onAction="#eliminarVehiculo" />
             </HBox>
         </VBox>
     </HBox>
