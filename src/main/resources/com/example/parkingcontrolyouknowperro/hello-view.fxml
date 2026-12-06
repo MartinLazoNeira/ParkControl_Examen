@@ -14,6 +14,8 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
 <VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
       fx:controller="com.example.parkingcontrolyouknowperro.controller.ParkControlController"
       spacing="12" prefWidth="1003" prefHeight="532" style="-fx-font-size: 13px;">
@@ -77,6 +79,12 @@
             </HBox>
         </VBox>
         <VBox spacing="8" HBox.hgrow="ALWAYS">
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Label text="Buscar:"/>
+                <TextField fx:id="txtBuscar" promptText="Buscar por ID o RUT..."/>
+                <Label text="Tipo:"/>
+                <ComboBox fx:id="cbFiltroTipo" prefWidth="120" />
+            </HBox>
             <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
                 <columns>
                     <TableColumn fx:id="colId" text="ID" prefWidth="40"/>
@@ -90,6 +98,11 @@
             <HBox spacing="8">
                 <Button fx:id="btnEditar" text="Editar" onAction="#editarVehiculo" />
                 <Button fx:id="btnEliminar" text="Eliminar" onAction="#eliminarVehiculo" />
+                <Button fx:id="btnMarcarPagado" text="Marcar Pagado/Retirado" onAction="#marcarComoPagado"/>
+            </HBox>
+            <HBox spacing="20" alignment="CENTER_RIGHT">
+                <Label fx:id="lblTotalVehiculos" text="Total Vehículos: 0" style="-fx-font-weight: bold;"/>
+                <Label fx:id="lblRecaudacion" text="Recaudación Total: $0" style="-fx-font-weight: bold;"/>
             </HBox>
         </VBox>
     </HBox>

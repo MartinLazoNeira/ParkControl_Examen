@@ -2,6 +2,7 @@ package com.example.parkingcontrolyouknowperro.controller;
 
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -21,18 +22,30 @@ public class ParkControlController {
     @FXML private CheckBox chkAutomatico, chkElectrico;
     @FXML private TextField txtCapacidad;
     @FXML private CheckBox chk4x4;
+
     @FXML private TableView<Vehiculo> tabla;
     @FXML private TableColumn<Vehiculo, String> colId, colTipo, colPatente, colCliente, colEstado, colValor;
+
     @FXML private Button btnRegistrar, btnEditar, btnEliminar;
 
+    @FXML private TextField txtBuscar;
+    @FXML private ComboBox<String> cbFiltroTipo;
+    @FXML private Label lblTotalVehiculos;
+    @FXML private Label lblRecaudacion;
+
     private VehiculoRepository repository = new VehiculoRepository();
-    private ObservableList<Vehiculo> listaVehiculos;
+    private ObservableList<Vehiculo> masterData;
+    private FilteredList<Vehiculo> filteredData;
     private Vehiculo vehiculoSeleccionado = null;
 
     @FXML
     public void initialize() {
         cbTipo.setItems(FXCollections.observableArrayList("Auto", "Camioneta"));
-        cbCombustible.setItems(FXCollections.observableArrayList("Bencina", "Diésel"));
+        cbCombustible.setItems(FXCollections.observableArrayList("Bencina", "Diésel", "Eléctrico"));
+
+        if (cbFiltroTipo != null) {
+            cbFiltroTipo.setItems(FXCollections.observableArrayList("Todos", "Auto", "Camioneta"));
+        }
 
         colId.setCellValueFactory(new PropertyValueFactory<>("idVehiculo"));
         colPatente.setCellValueFactory(new PropertyValueFactory<>("patente"));
@@ -44,12 +57,12 @@ public class ParkControlController {
             return new SimpleStringProperty(tipo);
         });
 
-        colValor.setCellValueFactory(cellData ->
-                new SimpleStringProperty("$" + cellData.getValue().calcularCosto(1))
-        );
-
         colCliente.setCellValueFactory(cellData ->
                 new SimpleStringProperty(cellData.getValue().getCliente().getRut())
+        );
+
+        colValor.setCellValueFactory(cellData ->
+                new SimpleStringProperty("$" + cellData.getValue().calcularCosto(1))
         );
 
         tabla.setRowFactory(tv -> new TableRow<Vehiculo>() {
@@ -69,6 +82,11 @@ public class ParkControlController {
         });
 
         cbTipo.setOnAction(e -> habilitarCamposPorTipo());
+
+        if (txtBuscar != null && cbFiltroTipo != null) {
+            txtBuscar.textProperty().addListener((observable, oldValue, newValue) -> aplicarFiltros());
+            cbFiltroTipo.valueProperty().addListener((observable, oldValue, newValue) -> aplicarFiltros());
+        }
 
         cargarTabla();
 
@@ -177,9 +195,77 @@ public class ParkControlController {
         mostrarAlerta("Éxito", "Vehículo eliminado correctamente.");
     }
 
+    @FXML
+    public void marcarComoPagado() {
+        if (vehiculoSeleccionado == null) {
+            mostrarAlerta("Aviso", "Seleccione un vehículo de la tabla para cambiar su estado.");
+            return;
+        }
+
+        if (vehiculoSeleccionado.getEstado().equals("Pagado")) {
+            vehiculoSeleccionado.setEstado("Retirado");
+        } else if (vehiculoSeleccionado.getEstado().equals("Estacionado")) {
+            vehiculoSeleccionado.setEstado("Pagado");
+        } else {
+            mostrarAlerta("Aviso", "El vehículo ya se encuentra retirado.");
+            return;
+        }
+
+        repository.actualizarVehiculo(vehiculoSeleccionado);
+        cargarTabla();
+        limpiarCampos();
+        mostrarAlerta("Éxito", "Estado actualizado a: " + vehiculoSeleccionado.getEstado());
+    }
+
     private void cargarTabla() {
-        listaVehiculos = FXCollections.observableArrayList(repository.obtenerTodos());
-        tabla.setItems(listaVehiculos);
+        try {
+            masterData = FXCollections.observableArrayList(repository.obtenerTodos());
+            filteredData = new FilteredList<>(masterData, p -> true);
+            tabla.setItems(filteredData);
+
+            if (lblTotalVehiculos != null && lblRecaudacion != null) {
+                actualizarIndicadores();
+            }
+        } catch (Exception e) {
+            System.out.println("Error al cargar tabla: " + e.getMessage());
+        }
+    }
+
+    private void aplicarFiltros() {
+        String textoBusqueda = txtBuscar.getText();
+        String tipoFiltro = cbFiltroTipo.getValue();
+
+        filteredData.setPredicate(vehiculo -> {
+            if (textoBusqueda != null && !textoBusqueda.isEmpty()) {
+                String busquedaLower = textoBusqueda.toLowerCase();
+                boolean coincideTexto = vehiculo.getIdVehiculo().toLowerCase().contains(busquedaLower) ||
+                        vehiculo.getCliente().getRut().toLowerCase().contains(busquedaLower);
+                if (!coincideTexto) return false;
+            }
+
+            if (tipoFiltro != null && !tipoFiltro.equals("Todos") && !tipoFiltro.isEmpty()) {
+                if (tipoFiltro.equals("Auto") && !(vehiculo instanceof Auto)) return false;
+                if (tipoFiltro.equals("Camioneta") && !(vehiculo instanceof Camioneta)) return false;
+            }
+
+            return true;
+        });
+
+        if (lblTotalVehiculos != null && lblRecaudacion != null) {
+            actualizarIndicadores();
+        }
+    }
+
+    private void actualizarIndicadores() {
+        int cantidad = filteredData.size();
+        double totalRecaudado = 0;
+
+        for (Vehiculo v : filteredData) {
+            totalRecaudado += v.calcularCosto(1);
+        }
+
+        lblTotalVehiculos.setText("Total Vehículos: " + cantidad);
+        lblRecaudacion.setText("Recaudación Total: $" + totalRecaudado);
     }
 
     private void cargarDatosEnFormulario(Vehiculo v) {
