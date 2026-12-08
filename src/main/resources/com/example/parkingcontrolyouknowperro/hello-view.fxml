@@ -58,7 +58,6 @@
                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
             </GridPane>
             <CheckBox fx:id="chkAutomatico" text="Automatico"/>
-            <CheckBox fx:id="chkElectrico" text="Electrico"/>
 
             <Separator/>
             <Label text="Datos Camioneta"/>

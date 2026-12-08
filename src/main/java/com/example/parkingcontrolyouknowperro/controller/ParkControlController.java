@@ -19,7 +19,7 @@ public class ParkControlController {
     @FXML private TextField txtId, txtPatente, txtRut;
     @FXML private TextField txtPuertas;
     @FXML private ComboBox<String> cbCombustible;
-    @FXML private CheckBox chkAutomatico, chkElectrico;
+    @FXML private CheckBox chkAutomatico;
     @FXML private TextField txtCapacidad;
     @FXML private CheckBox chk4x4;
 
