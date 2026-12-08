@@ -7,12 +7,11 @@ public class Auto extends Vehiculo{
     private boolean esAutomatico;
     private boolean esElectrico;
 
-    public Auto(String idVehiculo, String patente, Cliente cliente, int nroPuertas, String combustible, boolean esAutomatico, boolean esElectrico) {
+    public Auto(String idVehiculo, String patente, Cliente cliente, int nroPuertas, String combustible, boolean esAutomatico) {
         super(idVehiculo, patente, cliente);
         this.nroPuertas = nroPuertas;
         this.combustible = combustible;
         this.esAutomatico = esAutomatico;
-        this.esElectrico = esElectrico;
     }
 
     @Override

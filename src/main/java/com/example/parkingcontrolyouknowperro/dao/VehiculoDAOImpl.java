@@ -66,7 +66,7 @@ public class VehiculoDAOImpl implements VehiculoDAO {
                 if (tipo.equals("AUTO")) {
                     Auto auto = new Auto(rs.getString("id_vehiculo"), rs.getString("patente"), cliente,
                             rs.getInt("num_puertas"), rs.getString("combustible"),
-                            rs.getBoolean("es_automatico"), rs.getBoolean("es_electrico"));
+                            rs.getBoolean("es_automatico"));
                     auto.setEstado(rs.getString("estado"));
                     lista.add(auto);
                 } else {

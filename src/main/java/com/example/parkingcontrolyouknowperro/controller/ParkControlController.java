@@ -107,8 +107,7 @@ public class ParkControlController {
         txtPuertas.setDisable(!esAuto);
         cbCombustible.setDisable(!esAuto);
         chkAutomatico.setDisable(!esAuto);
-        chkElectrico.setDisable(!esAuto);
-        if (!esAuto) { txtPuertas.clear(); cbCombustible.setValue(null); chkAutomatico.setSelected(false); chkElectrico.setSelected(false); }
+        if (!esAuto) { txtPuertas.clear(); cbCombustible.setValue(null); chkAutomatico.setSelected(false); }
 
         txtCapacidad.setDisable(esAuto);
         chk4x4.setDisable(esAuto);
@@ -130,7 +129,7 @@ public class ParkControlController {
                 int puertas = Integer.parseInt(txtPuertas.getText());
                 nuevoVehiculo = new Auto(txtId.getText(), txtPatente.getText(), cliente,
                         puertas, cbCombustible.getValue(),
-                        chkAutomatico.isSelected(), chkElectrico.isSelected());
+                        chkAutomatico.isSelected());
             } else {
                 double capacidad = Double.parseDouble(txtCapacidad.getText());
                 nuevoVehiculo = new Camioneta(txtId.getText(), txtPatente.getText(), cliente,
@@ -165,7 +164,6 @@ public class ParkControlController {
                 a.setNroPuertas(Integer.parseInt(txtPuertas.getText()));
                 a.setCombustible(cbCombustible.getValue());
                 a.setEsAutomatico(chkAutomatico.isSelected());
-                a.setEsElectrico(chkElectrico.isSelected());
             } else if (vehiculoSeleccionado instanceof Camioneta) {
                 Camioneta c = (Camioneta) vehiculoSeleccionado;
                 c.setCapacidad(Double.parseDouble(txtCapacidad.getText()));
@@ -280,7 +278,6 @@ public class ParkControlController {
             txtPuertas.setText(String.valueOf(a.getNroPuertas()));
             cbCombustible.setValue(a.getCombustible());
             chkAutomatico.setSelected(a.isEsAutomatico());
-            chkElectrico.setSelected(a.isEsElectrico());
         } else {
             cbTipo.setValue("Camioneta");
             habilitarCamposPorTipo();
@@ -300,7 +297,6 @@ public class ParkControlController {
         cbTipo.setValue(null);
         cbCombustible.setValue(null);
         chkAutomatico.setSelected(false);
-        chkElectrico.setSelected(false);
         chk4x4.setSelected(false);
 
         habilitarCamposPorTipo();
